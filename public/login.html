@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход — Админ-панель</title>
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/auth.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-decoration">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <h1 class="auth-logo">Tarantino</h1>
+        <p class="auth-subtitle">Админ-панель</p>
+      </div>
+      
+      <div class="auth-body">
+        <div class="auth-error" id="auth-error"></div>
+        
+        <form class="auth-form" id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="username">Логин</label>
+            <input type="text" class="form-input" id="username" name="username" required autocomplete="username">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="password">Пароль</label>
+            <input type="password" class="form-input" id="password" name="password" required autocomplete="current-password">
+          </div>
+          
+          <button type="submit" class="btn btn--primary">Войти</button>
+        </form>
+      </div>
+      
+      <div class="auth-footer">
+        <a href="./index.html">← Вернуться на сайт</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./scripts/auth.js"></script>
+</body>
+</html>

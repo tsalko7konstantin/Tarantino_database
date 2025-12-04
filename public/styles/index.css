@@ -1,0 +1,335 @@
+/* ============================================
+   ГЛАВНАЯ СТРАНИЦА - INDEX STYLES
+   ============================================ */
+
+/* HERO SECTION */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--color-black);
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3;
+  filter: grayscale(50%);
+}
+
+.hero__bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(to bottom, rgba(10,10,10,0.4) 0%, rgba(10,10,10,0.8) 50%, var(--color-black) 100%),
+    linear-gradient(to right, rgba(139,0,0,0.2) 0%, transparent 50%);
+}
+
+/* Диагональные полосы в стиле кинопленки */
+.hero__film-strip {
+  position: absolute;
+  top: 0;
+  left: -50px;
+  width: 100px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 20px,
+    var(--color-blood) 20px,
+    var(--color-blood) 22px
+  );
+  opacity: 0.3;
+}
+
+.hero__film-strip--right {
+  left: auto;
+  right: -50px;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0 20px;
+  max-width: 900px;
+}
+
+.hero__eyebrow {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-yellow);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.hero__eyebrow::before,
+.hero__eyebrow::after {
+  content: '';
+  width: 50px;
+  height: 1px;
+  background: var(--color-yellow);
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 10vw, 8rem);
+  color: var(--color-white);
+  text-transform: uppercase;
+  line-height: 0.95;
+  margin-bottom: 10px;
+  text-shadow: 
+    4px 4px 0 var(--color-blood),
+    8px 8px 0 rgba(139,0,0,0.5);
+}
+
+.hero__title-accent {
+  display: block;
+  color: var(--color-yellow);
+  font-size: 0.6em;
+  text-shadow: 
+    3px 3px 0 var(--color-blood),
+    6px 6px 0 rgba(139,0,0,0.5);
+}
+
+.hero__subtitle {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  color: var(--color-cream);
+  max-width: 600px;
+  margin: 30px auto;
+  opacity: 0.9;
+}
+
+/* Случайная цитата */
+.hero__quote {
+  background: rgba(0,0,0,0.6);
+  border-left: 4px solid var(--color-red);
+  padding: 25px 30px;
+  margin: 40px auto;
+  max-width: 700px;
+  text-align: left;
+}
+
+.hero__quote-text {
+  font-family: var(--font-body);
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--color-cream);
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.hero__quote-text::before {
+  content: '"';
+  font-size: 3rem;
+  font-family: Georgia, serif;
+  color: var(--color-red);
+  line-height: 0;
+  margin-right: 5px;
+  vertical-align: -0.4em;
+}
+
+.hero__quote-source {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  color: var(--color-yellow);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.hero__quote-source span {
+  color: var(--color-gray-light);
+  font-weight: 400;
+}
+
+/* Скролл-индикатор */
+.hero__scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-gray-light);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  animation: bounce 2s infinite;
+}
+
+.hero__scroll-icon {
+  width: 24px;
+  height: 40px;
+  border: 2px solid var(--color-gray-light);
+  border-radius: 12px;
+  position: relative;
+}
+
+.hero__scroll-icon::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 8px;
+  background: var(--color-yellow);
+  border-radius: 2px;
+  animation: scroll-dot 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+  40% { transform: translateX(-50%) translateY(-10px); }
+  60% { transform: translateX(-50%) translateY(-5px); }
+}
+
+@keyframes scroll-dot {
+  0% { opacity: 1; top: 8px; }
+  100% { opacity: 0; top: 20px; }
+}
+
+/* СТАТИСТИКА */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  margin-top: 50px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat__number {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  color: var(--color-yellow);
+  line-height: 1;
+  text-shadow: 2px 2px 0 var(--color-blood);
+}
+
+.stat__label {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  color: var(--color-gray-light);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-top: 5px;
+}
+
+/* СЕКЦИЯ ФИЛЬМОВ */
+.films-section {
+  padding-top: calc(var(--header-height) + 40px);
+}
+
+.sort-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.sort-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  background: var(--color-gray-dark);
+  color: var(--color-cream);
+  border: 1px solid var(--color-gray);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.sort-btn:hover {
+  border-color: var(--color-yellow);
+  color: var(--color-yellow);
+}
+
+.sort-btn.active {
+  background: var(--color-red);
+  border-color: var(--color-red);
+  color: var(--color-white);
+}
+
+.sort-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  transition: transform var(--transition-fast);
+}
+
+.sort-btn[data-order="asc"] svg {
+  transform: rotate(180deg);
+}
+
+/* Пустое состояние */
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--color-gray-light);
+}
+
+.empty-state__icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+.empty-state__text {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  text-transform: uppercase;
+}
+
+/* АНИМАЦИИ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.8s ease forwards;
+}
+
+.animate-delay-1 { animation-delay: 0.2s; opacity: 0; }
+.animate-delay-2 { animation-delay: 0.4s; opacity: 0; }
+.animate-delay-3 { animation-delay: 0.6s; opacity: 0; }
